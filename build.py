@@ -735,8 +735,8 @@ def project_body(post):
 # A short list above the work, taken from the upcoming page so an event is
 # written once. Only the two months below, and only what has not happened yet —
 # the page's own P A S T divider says where that stops.
-UPCOMING_FROM = (2026, 11)    # the first month shown
-UPCOMING_MONTHS = 3           # november, then december and january
+UPCOMING_FROM = (2026, 12)    # the first month shown
+UPCOMING_MONTHS = 3           # december, then january and february
 
 MONTH_NAMES = ("january", "february", "march", "april", "may", "june", "july",
                "august", "september", "october", "november", "december")
@@ -764,8 +764,12 @@ def date_markers(html):
             if any(a <= m.start() < b for a, b in spans)]
 
 
-def upcoming_months(body):
-    """[(month, [(day, html)])] for the months the front page shows."""
+def upcoming_months(body, home=None):
+    """[(month, [(day, html)])] for the months the front page shows.
+
+    home maps "YYYY-MM-DD" to wording written for the front page, used in
+    place of the line the upcoming page carries for that day.
+    """
     window, y, m = [], *UPCOMING_FROM
     for _ in range(UPCOMING_MONTHS):
         window.append((y, m))
@@ -788,7 +792,8 @@ def upcoming_months(body):
         end = hits[i + 1].start() if i + 1 < len(hits) else len(body)
         if mark.end() < divider < end:
             end = divider
-        line = tidy_entry(body[mark.end():end])
+        line = (home or {}).get("%04d-%02d-%02d" % (key[0], key[1], d)) \
+            or tidy_entry(body[mark.end():end])
         if line:
             found[(key, d)] = line
 
@@ -810,7 +815,7 @@ def upcoming_block(pages, lang="en"):
     stands alone, the rest share the second column, with the way through to the
     page under the last of them.
     """
-    months = upcoming_months(pages["upcoming"]["body"])
+    months = upcoming_months(pages["upcoming"]["body"], pages["upcoming"].get("home"))
     if not months:
         return ""
 
