@@ -11,7 +11,7 @@
 
   var UI = {
     en: {
-      imageSoon: 'image to come', close: 'close', loading: 'loading…', rotate: 'Turn your phone sideways to see the whole board.', back: 'back', next: 'next', playAll: 'play it by itself', versionOf: 'Version of {d}', olderNote: 'You are reading an earlier version.', currentVersion: 'current version', versions: 'versions', veil: 'Hidden while this window is not active. Click to continue.', notes: 'notes', noNotes: 'No notes yet. Select a passage above to comment on it, or write a note below.', selBtn: 'comment on selection', cancel: 'cancel', pageNote: 'a note on the whole page', pageBtn: 'add note', 
+      imageSoon: 'image to come', close: 'close', loading: 'loading…', rotate: 'Turn your phone sideways to see the whole board.', back: 'back', next: 'next', playAll: 'play it by itself', notes2: 'my notes', versionOf: 'Version of {d}', olderNote: 'You are reading an earlier version.', currentVersion: 'current version', versions: 'versions', veil: 'Hidden while this window is not active. Click to continue.', notes: 'notes', noNotes: 'No notes yet. Select a passage above to comment on it, or write a note below.', selBtn: 'comment on selection', cancel: 'cancel', pageNote: 'a note on the whole page', pageBtn: 'add note', 
       password: 'password', enter: 'enter',
       checking: 'opening…',
       wrong: 'That password does not open this page.', fail: 'Could not load the page. Try again.',
@@ -30,7 +30,7 @@
       allPages: 'all pages', foot: 'Private. Please do not share the link, the password or what is on these pages.'
     },
     fr: {
-      imageSoon: 'image à venir', close: 'fermer', loading: 'chargement…', rotate: 'Tournez votre téléphone en mode paysage pour voir tout le tableau.', back: 'retour', next: 'suivant', playAll: 'jouer tout seul', versionOf: 'Version du {d}', olderNote: 'Vous lisez une version précédente.', currentVersion: 'version actuelle', versions: 'versions', veil: 'Masqué tant que cette fenêtre n’est pas active. Cliquez pour continuer.', notes: 'notes', noNotes: 'Pas encore de notes. Sélectionnez un passage pour le commenter, ou écrivez une note ci-dessous.', selBtn: 'commenter la sélection', cancel: 'annuler', pageNote: 'une note sur toute la page', pageBtn: 'ajouter la note', 
+      imageSoon: 'image à venir', close: 'fermer', loading: 'chargement…', rotate: 'Tournez votre téléphone en mode paysage pour voir tout le tableau.', back: 'retour', next: 'suivant', playAll: 'jouer tout seul', notes2: 'mes notes', versionOf: 'Version du {d}', olderNote: 'Vous lisez une version précédente.', currentVersion: 'version actuelle', versions: 'versions', veil: 'Masqué tant que cette fenêtre n’est pas active. Cliquez pour continuer.', notes: 'notes', noNotes: 'Pas encore de notes. Sélectionnez un passage pour le commenter, ou écrivez une note ci-dessous.', selBtn: 'commenter la sélection', cancel: 'annuler', pageNote: 'une note sur toute la page', pageBtn: 'ajouter la note', 
       password: 'mot de passe', enter: 'entrer',
       checking: 'ouverture…',
       wrong: 'Ce mot de passe n’ouvre pas cette page.', fail: 'Impossible de charger la page. Réessayez.',
@@ -49,7 +49,7 @@
       allPages: 'toutes les pages', foot: 'Privé. Merci de ne pas partager le lien, le mot de passe ni le contenu de ces pages.'
     },
     ko: {
-      imageSoon: '이미지 준비 중', close: '닫기', loading: '불러오는 중…', rotate: '전체 보드를 보려면 휴대폰을 가로로 돌려 주세요.', back: '이전', next: '다음', playAll: '저절로 재생', versionOf: '{d} 버전', olderNote: '이전 버전을 보고 있습니다.', currentVersion: '현재 버전', versions: '버전', veil: '이 창이 활성 상태가 아닌 동안에는 숨겨집니다. 계속하려면 클릭하세요.', notes: '메모', noNotes: '아직 메모가 없습니다. 문장을 선택해 댓글을 남기거나, 아래에 메모를 적어 주세요.', selBtn: '선택한 부분에 댓글 달기', cancel: '취소', pageNote: '페이지 전체에 대한 메모', pageBtn: '메모 추가', 
+      imageSoon: '이미지 준비 중', close: '닫기', loading: '불러오는 중…', rotate: '전체 보드를 보려면 휴대폰을 가로로 돌려 주세요.', back: '이전', next: '다음', playAll: '저절로 재생', notes2: '발표 노트', versionOf: '{d} 버전', olderNote: '이전 버전을 보고 있습니다.', currentVersion: '현재 버전', versions: '버전', veil: '이 창이 활성 상태가 아닌 동안에는 숨겨집니다. 계속하려면 클릭하세요.', notes: '메모', noNotes: '아직 메모가 없습니다. 문장을 선택해 댓글을 남기거나, 아래에 메모를 적어 주세요.', selBtn: '선택한 부분에 댓글 달기', cancel: '취소', pageNote: '페이지 전체에 대한 메모', pageBtn: '메모 추가', 
       password: '비밀번호', enter: '입장',
       checking: '여는 중…',
       wrong: '비밀번호가 맞지 않습니다.', fail: '페이지를 불러오지 못했습니다. 다시 시도해 주세요.',
@@ -631,7 +631,8 @@ if (on) h += '<div class="pagebar">' +     '<a class="back" href="#/" aria-label
     appBox.innerHTML = '<iframe class="gameframe" sandbox="allow-scripts" allow="fullscreen; autoplay" title="' + esc(btn.textContent.replace('▶', '').trim()) + '"></iframe>' +
       '<div class="gpad"><button type="button" data-c="prev" aria-label="' + esc(t('back')) + '" title="' + esc(t('back')) + ' (←)">←</button>' +
       '<button type="button" data-c="next" aria-label="' + esc(t('next')) + '" title="' + esc(t('next')) + ' (→)">→</button>' +
-      '<button type="button" data-c="play" aria-label="' + esc(t('playAll')) + '" title="' + esc(t('playAll')) + ' (P)">P</button></div>' +
+      '<button type="button" data-c="play" aria-label="' + esc(t('playAll')) + '" title="' + esc(t('playAll')) + ' (P)">P</button>' +
+      '<button type="button" data-c="notes" aria-label="' + esc(t('notes2')) + '" title="' + esc(t('notes2')) + ' (N)">N</button></div>' +
       '<button type="button" class="gclose">✕ ' + esc(t('close')) + '</button><p class="grot">' + esc(t('rotate')) + '</p>';
     var fr = appBox.firstChild;
     fr.addEventListener('load', function () { try { fr.focus(); fr.contentWindow.focus(); } catch (e) {} });
