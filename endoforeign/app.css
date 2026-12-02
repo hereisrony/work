@@ -225,3 +225,16 @@ body.shielded #app,body.shielded .wm{visibility:hidden}
 .lightbox{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.9);cursor:zoom-out}
 .lightbox img{max-width:100%;max-height:100%;width:auto;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 @media (max-width:819px){.board .media .fig img{max-height:72vh;margin:0 auto}}
+
+/* --- a standalone page opened over the site ------------------------------ */
+.appline{margin:6px 0 22px}
+.doc button.play{font:inherit;font-weight:700;font-size:22px;line-height:1.2;color:var(--ink);background:var(--accent);border:3px solid var(--ink);padding:16px 26px;cursor:pointer;box-shadow:6px 6px 0 var(--ink);transform:rotate(-1deg);transition:transform .12s,box-shadow .12s}
+.doc button.play:hover,.doc button.play:focus-visible{transform:rotate(0) translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.doc button.play:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.doc button.play:disabled{opacity:.7;cursor:progress}
+.gameov{position:fixed;inset:0;z-index:35;background:#000}
+.gameframe{display:block;width:100%;height:100%;border:0}
+.gclose{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;font:inherit;font-weight:700;font-size:15px;color:#000;background:var(--accent);border:2px solid #000;padding:6px 12px;cursor:pointer;z-index:2}
+body.playing{overflow:hidden}
+.grot{display:none;position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:0;padding:8px 12px;font-size:15px;line-height:1.4;text-align:center;color:#000;background:var(--accent);border:2px solid #000;pointer-events:none}
+@media (orientation:portrait) and (max-width:700px){.grot{display:block}}

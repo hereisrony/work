@@ -10,7 +10,7 @@
 // private/ is git-ignored: the repository is public, so only the encrypted
 // vault.json is ever committed.
 
-import { webcrypto as crypto, randomBytes } from 'node:crypto';
+import { webcrypto as crypto, randomBytes, createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,6 +46,7 @@ function ids(md) { return [...md.matchAll(/^## .*?(?:\{#([a-z0-9-]+)\})?\s*$/gm)
 
 const readJson = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d);
 const DATES = join(SRC, 'dates.json');            // { page: id of its current version } — an id is a date, "2026-11-12", or "2026-11-12-2" for a second one that day
+const APPDIR = join(SRC, 'apps');                  // apps/<name>.html = a standalone page, sealed in endoforeign/app-<name>.json and opened from a page with [label](app:<name>)
 const IMGDIR = join(SRC, 'images');                // images/<name>.webp|jpg|png, used in pages as ![alt](img:<name>)
 const MIME = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif' };
 const VDIR = (p) => join(SRC, 'versions', p);     // versions/<page>/<id>/<lang>.md  = the older versions
@@ -93,10 +94,30 @@ async function pack() {
     }
   for (const p of Object.values(pages)) for (const v of p.versions) for (const l of LANGS) for (const m of (v[l] || '').matchAll(/\(img:([a-z0-9-]+)\)/g))
     if (!images[m[1]]) console.warn(`warning: an image called "${m[1]}" is used but images/${m[1]}.* does not exist`);
+  // standalone pages: each has its own random key, kept inside the vault. The sealed file is only
+  // rewritten when the page changes, so a repack does not add megabytes to the repository each time.
+  const appKeys = {};
+  if (existsSync(APPDIR))
+    for (const f of readdirSync(APPDIR)) {
+      const m = /^([a-z0-9-]+)\.html$/.exec(f);
+      if (!m) continue;
+      const name = m[1], kf = join(APPDIR, `${name}.key`), hf = join(APPDIR, `${name}.sha`), out = join(root, 'endoforeign', `app-${name}.json`);
+      const raw = existsSync(kf) ? Buffer.from(readFileSync(kf, 'utf8').trim(), 'base64') : randomBytes(32);
+      if (!existsSync(kf)) writeFileSync(kf, raw.toString('base64') + '\n');
+      const html = readFileSync(join(APPDIR, f)), sha = createHash('sha256').update(html).digest('hex');
+      if (!(existsSync(out) && existsSync(hf) && readFileSync(hf, 'utf8').trim() === sha)) {
+        const aiv = randomBytes(12), akey = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']);
+        const act = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: aiv }, akey, html);
+        writeFileSync(out, JSON.stringify({ v: 1, iv: b64(aiv), ct: b64(new Uint8Array(act)) }) + '\n');
+        writeFileSync(hf, sha + '\n');
+        console.log(`sealed endoforeign/app-${name}.json (${(html.length / 1e6).toFixed(1)} MB)`);
+      }
+      appKeys[name] = raw.toString('base64');
+    }
   const pw = await password();
   const salt = randomBytes(16), iv = randomBytes(12);
   const key = await keyFor(pw, salt);
-  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify({ config, pages, images })));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify({ config, pages, images, appKeys })));
   writeFileSync(VAULT, JSON.stringify({ v: 1, iter: ITER, salt: b64(salt), iv: b64(iv), ct: b64(new Uint8Array(ct)) }) + '\n');
   console.log('wrote endoforeign/vault.json');
 }
@@ -127,6 +148,16 @@ async function unpack() {
         for (const l of LANGS) if (ver[l]) writeFileSync(join(d, `${l}.md`), ver[l]);
       }
     });
+  }
+  mkdirSync(APPDIR, { recursive: true });
+  for (const [name, k] of Object.entries(data.appKeys || {})) {
+    writeFileSync(join(APPDIR, `${name}.key`), k + '\n');
+    const f = join(root, 'endoforeign', `app-${name}.json`);
+    if (existsSync(f) && !existsSync(join(APPDIR, `${name}.html`))) {
+      const a = JSON.parse(readFileSync(f, 'utf8'));
+      const akey = await crypto.subtle.importKey('raw', Buffer.from(k, 'base64'), 'AES-GCM', false, ['decrypt']);
+      writeFileSync(join(APPDIR, `${name}.html`), Buffer.from(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un(a.iv) }, akey, un(a.ct))));
+    }
   }
   writeFileSync(DATES, JSON.stringify(dates, null, 2) + '\n');
   console.log('unpacked to private/endoforeign/');
