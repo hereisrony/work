@@ -199,11 +199,11 @@ body.shielded #app,body.shielded .wm{visibility:hidden}
 .board .sec h2{margin:64px 0 18px;line-height:1.5}
 .board .sec h2{display:block}
 .board .sec h2 span{padding:2px 10px 4px;background:var(--accent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.board .strip{display:flex;flex-wrap:wrap;gap:0;margin:0 0 34px;padding-left:6px}
-.board .thumb{display:block;width:clamp(72px,11vw,120px);aspect-ratio:1;margin:0 -8px 8px 0;padding:4px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.28);transform:rotate(-3deg);cursor:zoom-in}
+.board .strip{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:0 0 34px;padding-left:6px}
+.board .thumb{display:block;margin:0 -8px 8px 0;padding:4px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.28);transform:rotate(-3deg);cursor:zoom-in}
 .board .thumb:nth-child(even){transform:rotate(2.5deg) translateY(6px)}
 .board .thumb:nth-child(3n){transform:rotate(-1deg) translateY(-3px)}
-.board .thumb img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.board .thumb img{display:block;width:auto;height:auto;max-height:clamp(72px,11vw,120px);max-width:clamp(86px,13vw,170px);object-fit:contain;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .board .topic{margin:0 0 54px}
 .board .words{max-width:var(--measure)}
 .board .words h3:first-child{margin-top:0}
@@ -218,8 +218,7 @@ body.shielded #app,body.shielded .wm{visibility:hidden}
   .board .topic.has-media.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
   .board .topic.has-media.flip .media{order:2}
   .board .topic.has-media .media{padding:14px 0 0}
-  .board .topic.multi .media .fig:nth-child(n+2){margin-top:-6px;width:88%}
-  .board .topic.multi .media .fig:nth-child(even){margin-left:auto}
+  .board .topic.multi .media .fig:nth-child(n+2){margin-top:-6px;width:88%;margin-left:auto;margin-right:auto}
   .board .topic.has-media .words{padding-top:6px}
 }
 .lightbox{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.9);cursor:zoom-out}
