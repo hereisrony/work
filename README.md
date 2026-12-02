@@ -352,3 +352,10 @@ the current version's date per page. A second version on the same day gets the i
 dialogue is written `@NAME (parenthetical)` followed by the spoken text on the next line, with a blank line after;
 each one becomes its own block that can be highlighted and commented, like any paragraph. Action and treatment
 stay ordinary paragraphs.
+
+**Standalone pages (like a small game).** A self-contained HTML page can be sealed and opened over the site from
+any text. Put the file in `private/endoforeign/apps/<name>.html`, then write `[Play the board](app:<name>)` on a line
+of its own. `pack` seals it into `endoforeign/app-<name>.json` with its own random key (kept in the vault, so it needs
+the same password) and only reseals it when the file changes, so a repack does not add megabytes to the repository.
+The page opens in a full-screen frame with a close button (Esc also closes it). The first one is `eofboard`, the
+digital board presented on December 2, 2026.

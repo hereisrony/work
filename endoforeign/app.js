@@ -11,7 +11,7 @@
 
   var UI = {
     en: {
-      imageSoon: 'image to come', versionOf: 'Version of {d}', olderNote: 'You are reading an earlier version.', currentVersion: 'current version', versions: 'versions', veil: 'Hidden while this window is not active. Click to continue.', notes: 'notes', noNotes: 'No notes yet. Select a passage above to comment on it, or write a note below.', selBtn: 'comment on selection', cancel: 'cancel', pageNote: 'a note on the whole page', pageBtn: 'add note', 
+      imageSoon: 'image to come', close: 'close', loading: 'loading…', rotate: 'Turn your phone sideways to see the whole board.', versionOf: 'Version of {d}', olderNote: 'You are reading an earlier version.', currentVersion: 'current version', versions: 'versions', veil: 'Hidden while this window is not active. Click to continue.', notes: 'notes', noNotes: 'No notes yet. Select a passage above to comment on it, or write a note below.', selBtn: 'comment on selection', cancel: 'cancel', pageNote: 'a note on the whole page', pageBtn: 'add note', 
       password: 'password', enter: 'enter',
       checking: 'opening…',
       wrong: 'That password does not open this page.', fail: 'Could not load the page. Try again.',
@@ -30,7 +30,7 @@
       allPages: 'all pages', foot: 'Private. Please do not share the link, the password or what is on these pages.'
     },
     fr: {
-      imageSoon: 'image à venir', versionOf: 'Version du {d}', olderNote: 'Vous lisez une version précédente.', currentVersion: 'version actuelle', versions: 'versions', veil: 'Masqué tant que cette fenêtre n’est pas active. Cliquez pour continuer.', notes: 'notes', noNotes: 'Pas encore de notes. Sélectionnez un passage pour le commenter, ou écrivez une note ci-dessous.', selBtn: 'commenter la sélection', cancel: 'annuler', pageNote: 'une note sur toute la page', pageBtn: 'ajouter la note', 
+      imageSoon: 'image à venir', close: 'fermer', loading: 'chargement…', rotate: 'Tournez votre téléphone en mode paysage pour voir tout le tableau.', versionOf: 'Version du {d}', olderNote: 'Vous lisez une version précédente.', currentVersion: 'version actuelle', versions: 'versions', veil: 'Masqué tant que cette fenêtre n’est pas active. Cliquez pour continuer.', notes: 'notes', noNotes: 'Pas encore de notes. Sélectionnez un passage pour le commenter, ou écrivez une note ci-dessous.', selBtn: 'commenter la sélection', cancel: 'annuler', pageNote: 'une note sur toute la page', pageBtn: 'ajouter la note', 
       password: 'mot de passe', enter: 'entrer',
       checking: 'ouverture…',
       wrong: 'Ce mot de passe n’ouvre pas cette page.', fail: 'Impossible de charger la page. Réessayez.',
@@ -49,7 +49,7 @@
       allPages: 'toutes les pages', foot: 'Privé. Merci de ne pas partager le lien, le mot de passe ni le contenu de ces pages.'
     },
     ko: {
-      imageSoon: '이미지 준비 중', versionOf: '{d} 버전', olderNote: '이전 버전을 보고 있습니다.', currentVersion: '현재 버전', versions: '버전', veil: '이 창이 활성 상태가 아닌 동안에는 숨겨집니다. 계속하려면 클릭하세요.', notes: '메모', noNotes: '아직 메모가 없습니다. 문장을 선택해 댓글을 남기거나, 아래에 메모를 적어 주세요.', selBtn: '선택한 부분에 댓글 달기', cancel: '취소', pageNote: '페이지 전체에 대한 메모', pageBtn: '메모 추가', 
+      imageSoon: '이미지 준비 중', close: '닫기', loading: '불러오는 중…', rotate: '전체 보드를 보려면 휴대폰을 가로로 돌려 주세요.', versionOf: '{d} 버전', olderNote: '이전 버전을 보고 있습니다.', currentVersion: '현재 버전', versions: '버전', veil: '이 창이 활성 상태가 아닌 동안에는 숨겨집니다. 계속하려면 클릭하세요.', notes: '메모', noNotes: '아직 메모가 없습니다. 문장을 선택해 댓글을 남기거나, 아래에 메모를 적어 주세요.', selBtn: '선택한 부분에 댓글 달기', cancel: '취소', pageNote: '페이지 전체에 대한 메모', pageBtn: '메모 추가', 
       password: '비밀번호', enter: '입장',
       checking: '여는 중…',
       wrong: '비밀번호가 맞지 않습니다.', fail: '페이지를 불러오지 못했습니다. 다시 시도해 주세요.',
@@ -200,6 +200,7 @@
         out.sections.push(sec); target = sec.blocks; return;
       }
       if ((m = line.match(/^!\[([^\]]*)\]\(img:([a-z0-9-]+)\)\s*$/))) { flush(); target.push({ t: 'img', alt: m[1], key: m[2] }); return; }
+      if ((m = line.match(/^\[([^\]]+)\]\(app:([a-z0-9-]+)\)\s*$/))) { flush(); target.push({ t: 'app', label: m[1], key: m[2] }); return; }
       if ((m = line.match(/^### (.*)$/))) { flush(); target.push({ t: 'h3', x: m[1].trim() }); return; }
       if ((m = line.match(/^@\s*(.+?)\s*$/))) {              // a line of dialogue: @NAME (parenthetical), then the spoken text
         flush(); var pm = m[1].match(/^(.*?)\s*(\(.*\))?\s*$/);
@@ -232,6 +233,7 @@
       return uri ? '<figure class="fig"' + a + '><img src="' + uri + '" alt="' + esc(b.alt) + '" draggable="false"></figure>'
         : '<figure class="fig"' + a + '><div class="ph" role="img" aria-label="' + esc(b.alt) + '">' + esc(t('imageSoon')) + '</div></figure>';
     }
+    if (b.t === 'app') return '<p class="appline"' + a + '><button type="button" class="play" data-app="' + esc(b.key) + '"><span aria-hidden="true">▶</span> ' + esc(b.label) + '</button></p>';
     if (b.t === 'dlg') return '<div class="dlg"' + a + '><div class="cue">' + inline(b.cue) + (b.paren ? ' <span class="paren">' + inline(b.paren) + '</span>' : '') + '</div><div class="say">' + inline(b.x.join(' ')) + '</div></div>';
     if (b.t === 'verse') return '<p class="verse"' + a + '>' + b.lines.map(inline).join('<br>') + '</p>';
     if (b.t === 'p') return '<p' + a + '>' + inline(b.x) + '</p>';
@@ -608,6 +610,40 @@ if (on) h += '<div class="pagebar">' +     '<a class="back" href="#/" aria-label
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   })();
 
+  /* ---------- standalone pages: [label](app:name) opens a sealed page, like a small game, over the site ---------- */
+  var appUrls = {}, appBox = null;
+  async function openApp(key, btn) {
+    var k = (state.content.appKeys || {})[key];
+    if (!k || appBox) return;
+    var label = btn.innerHTML;
+    try {
+      if (!appUrls[key]) {
+        btn.disabled = true; btn.textContent = t('loading');
+        var j = await (await fetch('app-' + key + '.json')).json();
+        var ck = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(j.iv) }, ck, b64(j.ct));
+        appUrls[key] = URL.createObjectURL(new Blob([plain], { type: 'text/html' }));
+      }
+    } catch (err) { btn.disabled = false; btn.innerHTML = label; return; }
+    btn.disabled = false; btn.innerHTML = label;
+    appBox = document.createElement('div');
+    appBox.className = 'gameov';
+    appBox.innerHTML = '<iframe class="gameframe" sandbox="allow-scripts" allow="fullscreen; autoplay" title="' + esc(btn.textContent.replace('▶', '').trim()) + '"></iframe>' +
+      '<button type="button" class="gclose">✕ ' + esc(t('close')) + '</button><p class="grot">' + esc(t('rotate')) + '</p>';
+    var fr = appBox.firstChild;
+    fr.addEventListener('load', function () { try { fr.focus(); fr.contentWindow.focus(); } catch (e) {} });
+    fr.src = appUrls[key];
+    $('app').appendChild(appBox);
+    document.body.classList.add('playing');
+  }
+  function closeApp() { if (appBox) { appBox.remove(); appBox = null; document.body.classList.remove('playing'); } }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button.play');
+    if (b) { openApp(b.dataset.app, b); return; }
+    if (e.target.closest && e.target.closest('.gclose')) closeApp();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeApp(); });
+
   /* ---------- watermark + shield ----------
      Neither can stop a screenshot (the operating system takes those). The watermark makes a
      leaked screenshot traceable to the name typed at the gate; the shield hides the page when
@@ -649,7 +685,9 @@ if (on) h += '<div class="pagebar">' +     '<a class="back" href="#/" aria-label
     clearTimeout(holdTimer);
     holdTimer = setTimeout(function () { if (document.hasFocus() && !document.hidden) shield(false); }, ms);
   }
-  window.addEventListener('blur', function () { shield(true); });
+  // moving focus into the game's frame blurs this window but the page is still the one in front
+  function inGame() { return !!appBox && document.activeElement === appBox.firstChild && document.hasFocus(); }
+  window.addEventListener('blur', function () { if (!inGame()) shield(true); });
   window.addEventListener('focus', function () { if (Date.now() >= holdUntil && !document.hidden) shield(false); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) shield(true); else if (Date.now() >= holdUntil && document.hasFocus()) shield(false); });
   veil.addEventListener('click', function () { if (Date.now() >= holdUntil) shield(false); });
