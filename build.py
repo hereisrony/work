@@ -75,7 +75,7 @@ UI = {
         "more_upcoming": "past events",
         "all": "all",
         "filters": {"film": "film", "exhibition": "immersive", "talk": "educational",
-                    "site-specific": "site-specific", "performance": "performative",
+                    "performance": "performative",
                     "music": "musical"},
         "words": "words",
         "filter_aria": "filter the work",
@@ -101,7 +101,7 @@ UI = {
         "more_upcoming": "événements passés",
         "all": "tout",
         "filters": {"film": "film", "exhibition": "immersif", "talk": "éducatif",
-                    "site-specific": "in-situ", "performance": "performatif",
+                    "performance": "performatif",
                     "music": "musical"},
         "words": "mots",
         "filter_aria": "filtrer les projets",
@@ -1079,7 +1079,7 @@ def srcset(post, ext):
                      for w in post["sizes"])
 
 
-FILTER_ORDER = ("film", "exhibition", "talk", "site-specific", "performance", "music")
+FILTER_ORDER = ("film", "exhibition", "talk", "performance", "music")
 
 # Every tile is cut into a pentagon of its own, drawn around what its picture
 # says — the lettering on a poster, a face — so nothing that matters falls in
