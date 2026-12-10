@@ -62,6 +62,7 @@ Each tile on the front page is cut into its own pentagon: a `pentagon` key
 in the entry, five `x y` points in percent of the square (`"55 0, 100 25,
 100 100, 0 100, 0 22"`), placed so the corners it cuts off hold no lettering
 or faces. Leave it out and the tile gets a regular pentagon.
+A `"pin": true` key puts a project first in the grid, ahead of the year order.
 `name` is the project's title as it should be capitalised (`"Tu ne reverras
 plus mes yeux"`), used in the data search engines read; the on-screen title
 stays as `title` has it.

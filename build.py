@@ -329,9 +329,9 @@ WORK_SEO_FR = {
         "Une performance interactive qui met en scène une visite à domicile "
         "virtuelle pour explorer la distance, la présence et la médiation.",
     "mayer":
-        "Un documentaire interactif construit à partir d’enregistrements de "
-        "1980, où les visiteurs choisissent ce qu’ils demandent à Mayer "
-        "Relles sur sa survie pendant la Seconde Guerre mondiale.",
+        "Un documentaire interactif né d’enregistrements de 1980 : le visiteur "
+        "choisit ce qu’il demande à Mayer Relles sur sa survie pendant la "
+        "Seconde Guerre mondiale.",
 }
 
 SOCIAL = [
@@ -1126,7 +1126,8 @@ def grid_order(posts):
             return 9999
         m = re.search(r"\d{4}", sub)
         return int(m.group()) if m else 0
-    return sorted(posts, key=year, reverse=True)
+    # a project marked "pin" leads the grid, whatever its year
+    return sorted(posts, key=lambda p: (bool(p.get("pin")), year(p)), reverse=True)
 
 
 def build_lang(lang, posts, pages):
