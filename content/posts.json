@@ -1,5 +1,24 @@
 [
  {
+  "slug": "mayer",
+  "date": "9 December 2026",
+  "type": "text",
+  "title": "IN CONVERSATION WITH MAYER RELLES",
+  "name": "In Conversation with Mayer Relles",
+  "subtitle": "interactive documentary, 2026",
+  "category": "exhibition",
+  "pentagon": "14 0, 100 0, 91 92.7, 0 100, 0 18",
+  "body": "<p><a href=\"https://www.mayerrelles.com/\" target=\"_blank\">find it here</a>.</p><p>Drawing on audio recordings made in 1980 and photographs from the family archive, I created an interactive documentary about Mayer Relles’ survival of World War II, conceived as both an app and an installation. Commissioned by his grandson Ben Relles and his company Make Believe, the work consists of a series of encounters that I scripted and directed, in which visitors decide what to ask Mayer. The production pipeline we developed at KarmaLab combines 3D modeling with generative audiovisual technologies, allowing me to choreograph the hesitation preceding a sentence or the movement occasioned by a recollection.</p><p>Reconstructing Mayer unsettles the relationship between testimony and presence. A voice that has outlived its speaker acquires a body through which it can address an audience, producing a peculiar form of intimacy. The technology involved in this encounter also redistributes the authority to impersonate the dead. As filmmakers acquire the means to give history a physical presence, the politics of remembrance begins to intersect with the politics of casting.</p><p>Commissioned by <a href=\"https://www.makebelieve.co/\" target=\"_blank\">Make Believe</a><br>Written and directed by Rony Efrat<br>App development &amp; color grading: Pierre de Milly<br>Produced by <a href=\"https://www.karmalab.tech/\" target=\"_blank\">KarmaLab</a></p>",
+  "w": 960,
+  "h": 960,
+  "sizes": [
+   480,
+   960
+  ],
+  "video": "https://vimeo.com/1253984605/10c4ef3221",
+  "pin": true
+ },
+ {
   "id": "822028527146876928",
   "slug": "une-vie-en-france",
   "date": "13 July 2026",

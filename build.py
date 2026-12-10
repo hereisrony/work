@@ -225,6 +225,10 @@ WORK_SEO = {
     "homecheck":
         "An interactive performance using digital tools to stage a virtual "
         "home visit and explore distance, presence and mediation.",
+    "mayer":
+        "An interactive documentary built from 1980 audio recordings, in "
+        "which visitors decide what to ask Mayer Relles about surviving the "
+        "Second World War.",
 }
 
 # The same, in French.
@@ -324,6 +328,10 @@ WORK_SEO_FR = {
     "homecheck":
         "Une performance interactive qui met en scène une visite à domicile "
         "virtuelle pour explorer la distance, la présence et la médiation.",
+    "mayer":
+        "Un documentaire interactif né d’enregistrements de 1980 : le visiteur "
+        "choisit ce qu’il demande à Mayer Relles sur sa survie pendant la "
+        "Seconde Guerre mondiale.",
 }
 
 SOCIAL = [
@@ -588,7 +596,7 @@ def lazy_iframes(html):
 # Each player is asked for as little chrome as the host allows: no title, no
 # byline, no avatar, no related videos.
 VIDEO_HOSTS = (
-    (re.compile(r"^https?://(?:www\.)?vimeo\.com/(\d+)"),
+    (re.compile(r"^https?://(?:www\.)?vimeo\.com/(\d+)(?:/([0-9a-f]+))?"),
      "https://player.vimeo.com/video/%s"
      "?title=0&byline=0&portrait=0&dnt=1&autoplay=1"),
     (re.compile(r"^https?://(?:www\.)?youtube\.com/watch\?v=([\w-]+)"),
@@ -655,7 +663,12 @@ def embed_url(href):
     for pattern, template in VIDEO_HOSTS:
         m = pattern.match(href)
         if m:
-            return template % m.groups()
+            ids = [g for g in m.groups() if g]
+            url = template % tuple(ids[:template.count("%s")])
+            # an unlisted Vimeo link carries a privacy hash after its id
+            if "player.vimeo.com" in url and len(ids) > 1:
+                url += "&h=" + ids[1]
+            return url
     return None
 
 
@@ -1113,7 +1126,8 @@ def grid_order(posts):
             return 9999
         m = re.search(r"\d{4}", sub)
         return int(m.group()) if m else 0
-    return sorted(posts, key=year, reverse=True)
+    # a project marked "pin" leads the grid, whatever its year
+    return sorted(posts, key=lambda p: (bool(p.get("pin")), year(p)), reverse=True)
 
 
 def build_lang(lang, posts, pages):
