@@ -62,6 +62,7 @@ Each tile on the front page is cut into its own pentagon: a `pentagon` key
 in the entry, five `x y` points in percent of the square (`"55 0, 100 25,
 100 100, 0 100, 0 22"`), placed so the corners it cuts off hold no lettering
 or faces. Leave it out and the tile gets a regular pentagon.
+A `"pin": true` key puts a project first in the grid, ahead of the year order.
 `name` is the project's title as it should be capitalised (`"Tu ne reverras
 plus mes yeux"`), used in the data search engines read; the on-screen title
 stays as `title` has it.
@@ -326,7 +327,7 @@ node tools/endoforeign.mjs unpack   # vault -> private/endoforeign/*.md (git-ign
 node tools/endoforeign.mjs pack     # re-encrypt (password from $ENDOFOREIGN_PASSWORD or prompt)
 ```
 
-Pages: home, synopsis, statement, characters, drafts, moodboard.
+Pages: home, synopsis, statement, characters, scenes (treatments and scenes), drafts (full drafts), moodboard.
 Missing fr/ko files fall back to English with a notice. Comments live in a
 Google Sheet through `tools/endoforeign-comments.gs` (setup steps at the top of
 that file); its URL and token go in `private/endoforeign/config.json`.
@@ -347,3 +348,15 @@ the current version's date per page. A second version on the same day gets the i
 
 **Spelling.** English on the site is American (color, theater, neighbor, kilometers, elevator).
 `pack` prints "American English?" warnings for common British spellings in the English texts.
+
+**Written scenes.** On a page set up as cards (characters, scenes), each `## Title {#id}` is a card. A line of
+dialogue is written `@NAME (parenthetical)` followed by the spoken text on the next line, with a blank line after;
+each one becomes its own block that can be highlighted and commented, like any paragraph. Action and treatment
+stay ordinary paragraphs.
+
+**Standalone pages (like a small game).** A self-contained HTML page can be sealed and opened over the site from
+any text. Put the file in `private/endoforeign/apps/<name>.html`, then write `[Play the board](app:<name>)` on a line
+of its own. `pack` seals it into `endoforeign/app-<name>.json` with its own random key (kept in the vault, so it needs
+the same password) and only reseals it when the file changes, so a repack does not add megabytes to the repository.
+The page opens in a full-screen frame with a close button (Esc also closes it). The first one is `eofboard`, the
+digital board presented on December 2, 2026.

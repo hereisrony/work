@@ -72,11 +72,11 @@ UI = {
         "nav": {"/about/": "about", "/filmography/": "filmography",
                 "/academia/": "academia", "/ai/": "ai", "/press/": "press"},
         "upcoming": "upcoming",
-        "more_upcoming": "more upcoming",
+        "more_upcoming": "past events",
         "all": "all",
-        "filters": {"film": "film", "exhibition": "exhibition", "talk": "talk",
-                    "site-specific": "site-specific", "performance": "performance",
-                    "music": "music"},
+        "filters": {"film": "film", "exhibition": "immersive", "talk": "educational",
+                    "performance": "performative",
+                    "music": "musical"},
         "words": "words",
         "filter_aria": "filter the work",
         "play": "Play",
@@ -98,11 +98,11 @@ UI = {
         "nav": {"/about/": "à propos", "/filmography/": "filmographie",
                 "/academia/": "recherche", "/ai/": "ia", "/press/": "presse"},
         "upcoming": "à venir",
-        "more_upcoming": "tout l’agenda",
+        "more_upcoming": "événements passés",
         "all": "tout",
-        "filters": {"film": "film", "exhibition": "exposition", "talk": "conférence",
-                    "site-specific": "in-situ", "performance": "performance",
-                    "music": "musique"},
+        "filters": {"film": "film", "exhibition": "immersif", "talk": "éducatif",
+                    "performance": "performatif",
+                    "music": "musical"},
         "words": "mots",
         "filter_aria": "filtrer les projets",
         "play": "Lire",
@@ -225,6 +225,10 @@ WORK_SEO = {
     "homecheck":
         "An interactive performance using digital tools to stage a virtual "
         "home visit and explore distance, presence and mediation.",
+    "mayer":
+        "An interactive documentary built from 1980 audio recordings, in "
+        "which visitors decide what to ask Mayer Relles about surviving the "
+        "Second World War.",
 }
 
 # The same, in French.
@@ -324,6 +328,10 @@ WORK_SEO_FR = {
     "homecheck":
         "Une performance interactive qui met en scène une visite à domicile "
         "virtuelle pour explorer la distance, la présence et la médiation.",
+    "mayer":
+        "Un documentaire interactif né d’enregistrements de 1980 : le visiteur "
+        "choisit ce qu’il demande à Mayer Relles sur sa survie pendant la "
+        "Seconde Guerre mondiale.",
 }
 
 SOCIAL = [
@@ -588,7 +596,7 @@ def lazy_iframes(html):
 # Each player is asked for as little chrome as the host allows: no title, no
 # byline, no avatar, no related videos.
 VIDEO_HOSTS = (
-    (re.compile(r"^https?://(?:www\.)?vimeo\.com/(\d+)"),
+    (re.compile(r"^https?://(?:www\.)?vimeo\.com/(\d+)(?:/([0-9a-f]+))?"),
      "https://player.vimeo.com/video/%s"
      "?title=0&byline=0&portrait=0&dnt=1&autoplay=1"),
     (re.compile(r"^https?://(?:www\.)?youtube\.com/watch\?v=([\w-]+)"),
@@ -655,7 +663,12 @@ def embed_url(href):
     for pattern, template in VIDEO_HOSTS:
         m = pattern.match(href)
         if m:
-            return template % m.groups()
+            ids = [g for g in m.groups() if g]
+            url = template % tuple(ids[:template.count("%s")])
+            # an unlisted Vimeo link carries a privacy hash after its id
+            if "player.vimeo.com" in url and len(ids) > 1:
+                url += "&h=" + ids[1]
+            return url
     return None
 
 
@@ -735,17 +748,14 @@ def project_body(post):
 # A short list above the work, taken from the upcoming page so an event is
 # written once. Only the two months below, and only what has not happened yet —
 # the page's own P A S T divider says where that stops.
-UPCOMING_FROM = (2026, 10)    # the first month shown
-UPCOMING_MONTHS = 3           # october, then november and december
+UPCOMING_FROM = (2026, 12)    # the first month shown
+UPCOMING_MONTHS = 3           # december, then january and february
 
 MONTH_NAMES = ("january", "february", "march", "april", "may", "june", "july",
                "august", "september", "october", "november", "december")
 
 # 2026_September 11_ — the shape every entry on the upcoming page is written in.
 EVENT_DATE = re.compile(r"(\d{4})_([A-Z][a-z]{2,8})\.?\s(\d{1,2})_")
-
-# Entries kept on the upcoming page but left off the front page's short list.
-HOME_SKIP = re.compile(r"caidp\.org|uni-r\.org", re.I)
 
 
 def text_ranges(html):
@@ -767,8 +777,12 @@ def date_markers(html):
             if any(a <= m.start() < b for a, b in spans)]
 
 
-def upcoming_months(body):
-    """[(month, [(day, html)])] for the months the front page shows."""
+def upcoming_months(body, home=None):
+    """[(month, [(day, html)])] for the months the front page shows.
+
+    home maps "YYYY-MM-DD" to wording written for the front page, used in
+    place of the line the upcoming page carries for that day.
+    """
     window, y, m = [], *UPCOMING_FROM
     for _ in range(UPCOMING_MONTHS):
         window.append((y, m))
@@ -791,8 +805,9 @@ def upcoming_months(body):
         end = hits[i + 1].start() if i + 1 < len(hits) else len(body)
         if mark.end() < divider < end:
             end = divider
-        line = tidy_entry(body[mark.end():end])
-        if line and not HOME_SKIP.search(line):
+        line = (home or {}).get("%04d-%02d-%02d" % (key[0], key[1], d)) \
+            or tidy_entry(body[mark.end():end])
+        if line:
             found[(key, d)] = line
 
     out = []
@@ -813,7 +828,7 @@ def upcoming_block(pages, lang="en"):
     stands alone, the rest share the second column, with the way through to the
     page under the last of them.
     """
-    months = upcoming_months(pages["upcoming"]["body"])
+    months = upcoming_months(pages["upcoming"]["body"], pages["upcoming"].get("home"))
     if not months:
         return ""
 
@@ -1064,7 +1079,7 @@ def srcset(post, ext):
                      for w in post["sizes"])
 
 
-FILTER_ORDER = ("film", "exhibition", "talk", "site-specific", "performance", "music")
+FILTER_ORDER = ("film", "exhibition", "talk", "performance", "music")
 
 # Every tile is cut into a pentagon of its own, drawn around what its picture
 # says — the lettering on a poster, a face — so nothing that matters falls in
@@ -1111,7 +1126,8 @@ def grid_order(posts):
             return 9999
         m = re.search(r"\d{4}", sub)
         return int(m.group()) if m else 0
-    return sorted(posts, key=year, reverse=True)
+    # a project marked "pin" leads the grid, whatever its year
+    return sorted(posts, key=lambda p: (bool(p.get("pin")), year(p)), reverse=True)
 
 
 def build_lang(lang, posts, pages):
@@ -1123,15 +1139,19 @@ def build_lang(lang, posts, pages):
     # the buttons would do nothing, so they stay hidden until it runs.
     kinds = [k for k in FILTER_ORDER if any(p.get("category") == k for p in posts)]
     words = UI[lang]
+    words_link = ('    <a class="filter" href="%s" target="_blank" rel="noopener">%s</a>'
+                  % (BLOG, esc(words["words"])))
+    items = []
+    for k in ["all"] + kinds:
+        items.append('    <button type="button" class="filter" data-filter="%s" '
+                     'aria-pressed="false" hidden>%s</button>'
+                     % (esc(k), esc(words["all"] if k == "all"
+                                    else words["filters"][k])))
+        if k == "film":
+            items.append(words_link)
     projects = ('  <h2 class="sec-title filters" role="group" aria-label="%s">\n'
                 % words["filter_aria"]
-                + "\n".join('    <button type="button" class="filter" data-filter="%s" '
-                             'aria-pressed="false" hidden>%s</button>'
-                             % (esc(k), esc(words["all"] if k == "all"
-                                            else words["filters"][k]))
-                             for k in ["all"] + kinds)
-                + '\n    <a class="filter" href="%s" target="_blank" rel="noopener">%s</a>'
-                % (BLOG, esc(words["words"]))
+                + "\n".join(items)
                 + '\n  </h2>')
     seo = SEO_FR if lang == "fr" else SEO
     root = "" if lang == "en" else "fr/"

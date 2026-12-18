@@ -7,11 +7,11 @@
 
   var LANGS = ['en', 'fr', 'ko'];
   var LANG_NAMES = { en: 'English', fr: 'Français', ko: '한국어' };
-  var PAGES = ['synopsis', 'statement', 'characters', 'drafts', 'moodboard'];
+  var PAGES = ['synopsis', 'statement', 'characters', 'scenes', 'drafts', 'moodboard'];
 
   var UI = {
     en: {
-      versionOf: 'Version of {d}', olderNote: 'You are reading an earlier version.', currentVersion: 'current version', versions: 'versions', veil: 'Hidden while this window is not active. Click to continue.', notes: 'notes', noNotes: 'No notes yet. Select a passage above to comment on it, or write a note below.', selBtn: 'comment on selection', cancel: 'cancel', pageNote: 'a note on the whole page', pageBtn: 'add note', 
+      imageSoon: 'image to come', close: 'close', loading: 'loading…', rotate: 'Turn your phone sideways to see the whole board.', back: 'back', next: 'next', playAll: 'play it by itself', notes2: 'my notes', versionOf: 'Version of {d}', olderNote: 'You are reading an earlier version.', currentVersion: 'current version', versions: 'versions', veil: 'Hidden while this window is not active. Click to continue.', notes: 'notes', noNotes: 'No notes yet. Select a passage above to comment on it, or write a note below.', selBtn: 'comment on selection', cancel: 'cancel', pageNote: 'a note on the whole page', pageBtn: 'add note', 
       password: 'password', enter: 'enter',
       checking: 'opening…',
       wrong: 'That password does not open this page.', fail: 'Could not load the page. Try again.',
@@ -26,11 +26,11 @@
       postFail: 'Could not post. Your text is still in the box. Try again.',
       loadFail: 'Could not load the comments.',
       local: 'The shared comment notebook is not connected yet. Comments are saved on this device only, and nobody else sees them.',
-      rony: 'rony', page: { synopsis: 'synopsis', statement: 'statement', characters: 'characters', drafts: 'drafts', moodboard: 'moodboard' },
+      rony: 'rony', page: { synopsis: 'synopsis', statement: 'statement', characters: 'characters', scenes: 'treatments and scenes', drafts: 'full drafts', moodboard: 'moodboard' },
       allPages: 'all pages', foot: 'Private. Please do not share the link, the password or what is on these pages.'
     },
     fr: {
-      versionOf: 'Version du {d}', olderNote: 'Vous lisez une version précédente.', currentVersion: 'version actuelle', versions: 'versions', veil: 'Masqué tant que cette fenêtre n’est pas active. Cliquez pour continuer.', notes: 'notes', noNotes: 'Pas encore de notes. Sélectionnez un passage pour le commenter, ou écrivez une note ci-dessous.', selBtn: 'commenter la sélection', cancel: 'annuler', pageNote: 'une note sur toute la page', pageBtn: 'ajouter la note', 
+      imageSoon: 'image à venir', close: 'fermer', loading: 'chargement…', rotate: 'Tournez votre téléphone en mode paysage pour voir tout le tableau.', back: 'retour', next: 'suivant', playAll: 'jouer tout seul', notes2: 'mes notes', versionOf: 'Version du {d}', olderNote: 'Vous lisez une version précédente.', currentVersion: 'version actuelle', versions: 'versions', veil: 'Masqué tant que cette fenêtre n’est pas active. Cliquez pour continuer.', notes: 'notes', noNotes: 'Pas encore de notes. Sélectionnez un passage pour le commenter, ou écrivez une note ci-dessous.', selBtn: 'commenter la sélection', cancel: 'annuler', pageNote: 'une note sur toute la page', pageBtn: 'ajouter la note', 
       password: 'mot de passe', enter: 'entrer',
       checking: 'ouverture…',
       wrong: 'Ce mot de passe n’ouvre pas cette page.', fail: 'Impossible de charger la page. Réessayez.',
@@ -45,11 +45,11 @@
       postFail: 'Envoi impossible. Votre texte est toujours dans la zone. Réessayez.',
       loadFail: 'Impossible de charger les commentaires.',
       local: 'Le carnet de commentaires partagé n’est pas encore connecté. Les commentaires sont enregistrés sur cet appareil uniquement, et personne d’autre ne les voit.',
-      rony: 'rony', page: { synopsis: 'synopsis', statement: 'intention', characters: 'personnages', drafts: 'brouillons', moodboard: 'moodboard' },
+      rony: 'rony', page: { synopsis: 'synopsis', statement: 'intention', characters: 'personnages', scenes: 'traitements et scènes', drafts: 'versions complètes du scénario', moodboard: 'moodboard' },
       allPages: 'toutes les pages', foot: 'Privé. Merci de ne pas partager le lien, le mot de passe ni le contenu de ces pages.'
     },
     ko: {
-      versionOf: '{d} 버전', olderNote: '이전 버전을 보고 있습니다.', currentVersion: '현재 버전', versions: '버전', veil: '이 창이 활성 상태가 아닌 동안에는 숨겨집니다. 계속하려면 클릭하세요.', notes: '메모', noNotes: '아직 메모가 없습니다. 문장을 선택해 댓글을 남기거나, 아래에 메모를 적어 주세요.', selBtn: '선택한 부분에 댓글 달기', cancel: '취소', pageNote: '페이지 전체에 대한 메모', pageBtn: '메모 추가', 
+      imageSoon: '이미지 준비 중', close: '닫기', loading: '불러오는 중…', rotate: '전체 보드를 보려면 휴대폰을 가로로 돌려 주세요.', back: '이전', next: '다음', playAll: '저절로 재생', notes2: '발표 노트', versionOf: '{d} 버전', olderNote: '이전 버전을 보고 있습니다.', currentVersion: '현재 버전', versions: '버전', veil: '이 창이 활성 상태가 아닌 동안에는 숨겨집니다. 계속하려면 클릭하세요.', notes: '메모', noNotes: '아직 메모가 없습니다. 문장을 선택해 댓글을 남기거나, 아래에 메모를 적어 주세요.', selBtn: '선택한 부분에 댓글 달기', cancel: '취소', pageNote: '페이지 전체에 대한 메모', pageBtn: '메모 추가', 
       password: '비밀번호', enter: '입장',
       checking: '여는 중…',
       wrong: '비밀번호가 맞지 않습니다.', fail: '페이지를 불러오지 못했습니다. 다시 시도해 주세요.',
@@ -64,13 +64,13 @@
       postFail: '등록하지 못했습니다. 입력한 내용은 그대로 남아 있습니다. 다시 시도해 주세요.',
       loadFail: '댓글을 불러오지 못했습니다.',
       local: '공유 댓글 노트가 아직 연결되지 않았습니다. 댓글은 이 기기에만 저장되며 다른 사람에게는 보이지 않습니다.',
-      rony: 'rony', page: { synopsis: '시놉시스', statement: '의도', characters: '캐릭터', drafts: '초안', moodboard: '무드보드' },
+      rony: 'rony', page: { synopsis: '시놉시스', statement: '의도', characters: '캐릭터', scenes: '트리트먼트와 장면', drafts: '시나리오 전체 초안', moodboard: '무드보드' },
       allPages: '전체 페이지', foot: '비공개입니다. 링크, 비밀번호, 그리고 이 페이지의 내용을 공유하지 말아 주세요.'
     }
   };
 
   var $ = function (id) { return document.getElementById(id); };
-  var CARD_PAGES = { characters: true };   // pages whose sections are cards that open and close
+  var CARD_PAGES = { characters: true, scenes: true };   // pages whose sections are cards that open and close
   var state = { lang: 'en', content: null, comments: [], commentsOk: true, open: {} };
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
@@ -184,8 +184,9 @@
   // returns { title, sub, intro:[blocks], sections:[{id,title,blocks}] }
   function parse(md) {
     var out = { title: '', intro: [], sections: [] };
-    var target = out.intro, para = [], list = null;
+    var target = out.intro, para = [], list = null, curDlg = null, curVerse = null;
     function flush() {
+      curDlg = null; curVerse = null;
       if (para.length) { target.push({ t: 'p', x: para.join(' ') }); para = []; }
       if (list) { target.push(list); list = null; }
     }
@@ -199,7 +200,17 @@
         out.sections.push(sec); target = sec.blocks; return;
       }
       if ((m = line.match(/^!\[([^\]]*)\]\(img:([a-z0-9-]+)\)\s*$/))) { flush(); target.push({ t: 'img', alt: m[1], key: m[2] }); return; }
+      if ((m = line.match(/^\[([^\]]+)\]\(app:([a-z0-9-]+)\)\s*$/))) { flush(); target.push({ t: 'app', label: m[1], key: m[2] }); return; }
       if ((m = line.match(/^### (.*)$/))) { flush(); target.push({ t: 'h3', x: m[1].trim() }); return; }
+      if ((m = line.match(/^@\s*(.+?)\s*$/))) {              // a line of dialogue: @NAME (parenthetical), then the spoken text
+        flush(); var pm = m[1].match(/^(.*?)\s*(\(.*\))?\s*$/);
+        curDlg = { t: 'dlg', cue: pm[1], paren: pm[2] || '', x: [] }; target.push(curDlg); return;
+      }
+      if (curDlg) { curDlg.x.push(line.trim()); return; }
+      if ((m = line.match(/^\|\s?(.*)$/))) {                    // a poem: lines starting with "| " keep their line breaks
+        if (!curVerse) { flush(); curVerse = { t: 'verse', lines: [] }; target.push(curVerse); }
+        curVerse.lines.push(m[1]); return;
+      }
       if ((m = line.match(/^> ?(.*)$/))) { flush(); target.push({ t: 'q', x: m[1] }); return; }
       if ((m = line.match(/^\s*[-*] +(.*)$/))) {
         if (!list || list.t !== 'ul') { flush(); list = { t: 'ul', items: [] }; }
@@ -215,18 +226,46 @@
     flush();
     return out;
   }
+  function blockHtml(b, i, sec) {
+    var a = sec ? ' data-sec="' + sec + '" data-b="' + i + '"' : '';
+    if (b.t === 'img') {
+      var uri = (state.content.images || {})[b.key];
+      return uri ? '<figure class="fig"' + a + '><img src="' + uri + '" alt="' + esc(b.alt) + '" draggable="false"></figure>'
+        : '<figure class="fig"' + a + '><div class="ph" role="img" aria-label="' + esc(b.alt) + '">' + esc(t('imageSoon')) + '</div></figure>';
+    }
+    if (b.t === 'app') return '<p class="appline"' + a + '><button type="button" class="play" data-app="' + esc(b.key) + '"><span aria-hidden="true">▶</span> ' + esc(b.label) + '</button></p>';
+    if (b.t === 'dlg') return '<div class="dlg"' + a + '><div class="cue">' + inline(b.cue) + (b.paren ? ' <span class="paren">' + inline(b.paren) + '</span>' : '') + '</div><div class="say">' + inline(b.x.join(' ')) + '</div></div>';
+    if (b.t === 'verse') return '<p class="verse"' + a + '>' + b.lines.map(inline).join('<br>') + '</p>';
+    if (b.t === 'p') return '<p' + a + '>' + inline(b.x) + '</p>';
+    if (b.t === 'h3') return '<h3' + a + '>' + inline(b.x) + '</h3>';
+    if (b.t === 'q') return '<blockquote' + a + '>' + inline(b.x) + '</blockquote>';
+    return '<' + b.t + a + '>' + b.items.map(function (i) { return '<li>' + inline(i) + '</li>'; }).join('') + '</' + b.t + '>';
+  }
   function blocksHtml(bs, sec) {
-    return bs.map(function (b, i) {
-      var a = sec ? ' data-sec="' + sec + '" data-b="' + i + '"' : '';
-      if (b.t === 'img') {
+    return bs.map(function (b, i) { return blockHtml(b, i, sec); }).join('');
+  }
+  // moodboard: each topic (a ### heading and what follows) puts its pictures and its words side by side
+  function boardHtml(s) {
+    var topics = [], cur = null;
+    s.blocks.forEach(function (b, i) {
+      if (b.t === 'h3' || !cur) { cur = { media: [], words: [] }; topics.push(cur); }
+      (b.t === 'img' ? cur.media : cur.words).push(blockHtml(b, i, s.id));
+    });
+    var thumbs = '';
+    var n = 0;
+    s.blocks.forEach(function (b) {
+      if (b.t === 'img' && n < 6) {
         var uri = (state.content.images || {})[b.key];
-        return uri ? '<figure class="fig"' + a + '><img src="' + uri + '" alt="' + esc(b.alt) + '" draggable="false"></figure>' : '';
+        if (uri) { n++; thumbs += '<span class="thumb"><img src="' + uri + '" alt="" draggable="false"></span>'; }
       }
-      if (b.t === 'p') return '<p' + a + '>' + inline(b.x) + '</p>';
-      if (b.t === 'h3') return '<h3' + a + '>' + inline(b.x) + '</h3>';
-      if (b.t === 'q') return '<blockquote' + a + '>' + inline(b.x) + '</blockquote>';
-      return '<' + b.t + a + '>' + b.items.map(function (i) { return '<li>' + inline(i) + '</li>'; }).join('') + '</' + b.t + '>';
-    }).join('');
+    });
+    var h = thumbs ? '<div class="strip" aria-hidden="true">' + thumbs + '</div>' : '';
+    topics.forEach(function (tp, k) {
+      var cls = 'topic' + (tp.media.length ? ' has-media' : '') + (tp.media.length > 1 ? ' multi' : '') + (k % 2 ? ' flip' : '');
+      h += '<div class="' + cls + '">' + (tp.media.length ? '<div class="media">' + tp.media.join('') + '</div>' : '') +
+        '<div class="words">' + tp.words.join('') + '</div></div>';
+    });
+    return h;
   }
 
   /* ---------- routing + rendering ---------- */
@@ -289,7 +328,7 @@ if (on) h += '<div class="pagebar">' +     '<a class="back" href="#/" aria-label
         h += '<details class="card" id="sec-' + esc(s.id) + '" data-card="' + esc(s.id) + '"' + (openSet[s.id] ? ' open' : '') + '><summary><h2>' + inline(s.title) + '</h2></summary>' +
           '<div class="card-body">' + blocksHtml(s.blocks, s.id) + '</div></details>';
       } else {
-        h += '<section class="sec" id="sec-' + esc(s.id) + '"><h2>' + inline(s.title) + '</h2>' + blocksHtml(s.blocks, on ? s.id : '') + '</section>';
+        h += '<section class="sec" id="sec-' + esc(s.id) + '"><h2>' + (r.page === 'moodboard' ? '<span>' + inline(s.title) + '</span>' : inline(s.title)) + '</h2>' + (r.page === 'moodboard' ? boardHtml(s) : blocksHtml(s.blocks, on ? s.id : '')) + '</section>';
       }
     });
     if (on) {
@@ -307,6 +346,7 @@ if (on) h += '<div class="pagebar">' +     '<a class="back" href="#/" aria-label
       }
     }
     doc.innerHTML = h;
+    doc.classList.toggle('board', r.page === 'moodboard');
     closeComposer(); hideSel();
     document.title = (pg.title ? pg.title + ' · ' : '') + 'the end of foreign';
     paintComments(true);
@@ -551,6 +591,67 @@ if (on) h += '<div class="pagebar">' +     '<a class="back" href="#/" aria-label
     if (window.matchMedia && matchMedia('(pointer: fine)').matches && !inField(e)) e.preventDefault();
   }, true);
 
+  /* ---------- moodboard: tap a picture to see it large ---------- */
+  (function () {
+    var box = null;
+    function close() { if (box) { box.remove(); box = null; } }
+    document.addEventListener('click', function (e) {
+      if (box) { close(); return; }
+      var f = e.target.closest && e.target.closest('.board .media .fig, .board .strip .thumb');
+      if (!f || window.getSelection().toString()) return;
+      var im = f.querySelector('img');
+      if (!im) return;
+      box = document.createElement('div');
+      box.className = 'lightbox';
+      box.setAttribute('role', 'dialog');
+      box.innerHTML = '<img src="' + im.src + '" alt="' + esc(im.alt) + '" draggable="false">';
+      $('app').appendChild(box);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+
+  /* ---------- standalone pages: [label](app:name) opens a sealed page, like a small game, over the site ---------- */
+  var appUrls = {}, appBox = null;
+  async function openApp(key, btn) {
+    var k = (state.content.appKeys || {})[key];
+    if (!k || appBox) return;
+    var label = btn.innerHTML;
+    try {
+      if (!appUrls[key]) {
+        btn.disabled = true; btn.textContent = t('loading');
+        var j = await (await fetch('app-' + key + '.json')).json();
+        var ck = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(j.iv) }, ck, b64(j.ct));
+        appUrls[key] = URL.createObjectURL(new Blob([plain], { type: 'text/html' }));
+      }
+    } catch (err) { btn.disabled = false; btn.innerHTML = label; return; }
+    btn.disabled = false; btn.innerHTML = label;
+    appBox = document.createElement('div');
+    appBox.className = 'gameov';
+    appBox.innerHTML = '<iframe class="gameframe" sandbox="allow-scripts" allow="fullscreen; autoplay" title="' + esc(btn.textContent.replace('▶', '').trim()) + '"></iframe>' +
+      '<div class="gpad"><button type="button" data-c="prev" aria-label="' + esc(t('back')) + '" title="' + esc(t('back')) + ' (←)">←</button>' +
+      '<button type="button" data-c="next" aria-label="' + esc(t('next')) + '" title="' + esc(t('next')) + ' (→)">→</button>' +
+      '<button type="button" data-c="play" aria-label="' + esc(t('playAll')) + '" title="' + esc(t('playAll')) + ' (P)">P</button>' +
+      '<button type="button" data-c="notes" aria-label="' + esc(t('notes2')) + '" title="' + esc(t('notes2')) + ' (N)">N</button></div>' +
+      '<button type="button" class="gclose">✕ ' + esc(t('close')) + '</button><p class="grot">' + esc(t('rotate')) + '</p>';
+    var fr = appBox.firstChild;
+    fr.addEventListener('load', function () { try { fr.focus(); fr.contentWindow.focus(); } catch (e) {} });
+    fr.src = appUrls[key];
+    $('app').appendChild(appBox);
+    document.body.classList.add('playing');
+  }
+  function closeApp() { if (appBox) { appBox.remove(); appBox = null; document.body.classList.remove('playing'); } }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button.play');
+    if (b) { openApp(b.dataset.app, b); return; }
+    if (e.target.closest && e.target.closest('.gclose')) closeApp();
+    var pad = e.target.closest && e.target.closest('.gpad button');
+    if (pad && appBox) { var f = appBox.firstChild; try { f.contentWindow.postMessage({ eofCmd: pad.dataset.c }, '*'); f.focus(); } catch (err) {} }
+  });
+  // the little remote must not take the keyboard away from the game
+  document.addEventListener('mousedown', function (e) { if (e.target.closest && e.target.closest('.gpad')) e.preventDefault(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeApp(); });
+
   /* ---------- watermark + shield ----------
      Neither can stop a screenshot (the operating system takes those). The watermark makes a
      leaked screenshot traceable to the name typed at the gate; the shield hides the page when
@@ -592,7 +693,9 @@ if (on) h += '<div class="pagebar">' +     '<a class="back" href="#/" aria-label
     clearTimeout(holdTimer);
     holdTimer = setTimeout(function () { if (document.hasFocus() && !document.hidden) shield(false); }, ms);
   }
-  window.addEventListener('blur', function () { shield(true); });
+  // moving focus into the game's frame blurs this window but the page is still the one in front
+  function inGame() { return !!appBox && document.activeElement === appBox.firstChild && document.hasFocus(); }
+  window.addEventListener('blur', function () { if (!inGame()) shield(true); });
   window.addEventListener('focus', function () { if (Date.now() >= holdUntil && !document.hidden) shield(false); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) shield(true); else if (Date.now() >= holdUntil && document.hasFocus()) shield(false); });
   veil.addEventListener('click', function () { if (Date.now() >= holdUntil) shield(false); });

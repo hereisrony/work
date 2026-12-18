@@ -45,6 +45,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ronyefrat.work/press/"/>
   </url>
   <url>
+    <loc>https://www.ronyefrat.work/work/mayer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ronyefrat.work/work/mayer/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ronyefrat.work/fr/work/mayer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ronyefrat.work/work/mayer/"/>
+    <image:image><image:loc>https://www.ronyefrat.work/assets/img/mayer-960.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.ronyefrat.work/work/une-vie-en-france/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ronyefrat.work/work/une-vie-en-france/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ronyefrat.work/fr/work/une-vie-en-france/"/>
@@ -225,6 +232,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ronyefrat.work/press/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ronyefrat.work/fr/press/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ronyefrat.work/press/"/>
+  </url>
+  <url>
+    <loc>https://www.ronyefrat.work/fr/work/mayer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ronyefrat.work/work/mayer/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ronyefrat.work/fr/work/mayer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ronyefrat.work/work/mayer/"/>
+    <image:image><image:loc>https://www.ronyefrat.work/assets/img/mayer-960.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.ronyefrat.work/fr/work/une-vie-en-france/</loc>
