@@ -748,8 +748,8 @@ def project_body(post):
 # A short list above the work, taken from the upcoming page so an event is
 # written once. Only the two months below, and only what has not happened yet —
 # the page's own P A S T divider says where that stops.
-UPCOMING_FROM = (2026, 12)    # the first month shown
-UPCOMING_MONTHS = 3           # december, then january and february
+UPCOMING_FROM = (2027, 1)     # the first month shown
+UPCOMING_MONTHS = 3           # january, then february and march
 
 MONTH_NAMES = ("january", "february", "march", "april", "may", "june", "july",
                "august", "september", "october", "november", "december")
